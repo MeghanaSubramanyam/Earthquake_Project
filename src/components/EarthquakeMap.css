@@ -1,0 +1,211 @@
+/* 🌍 Full Page Layout */
+.map-wrapper {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ✨ Animated Gradient Border Around Map */
+.map-border {
+  height: 100%;
+  width: 100%;
+  border: 6px solid transparent;
+  border-radius: 16px;
+  background: linear-gradient(45deg, #00b4d8, #90e0ef, #ff4081, #ffd740);
+  background-size: 400% 400%;
+  animation: glowingBorder 8s linear infinite;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+@keyframes glowingBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🗺 Map Full Height */
+.map-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* 🧭 Floating Overlay (Title, Search, Info) */
+.map-overlay {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.45);
+  padding: 18px 24px;
+  border-radius: 12px;
+  color: #fff;
+  z-index: 1000;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.8s ease;
+}
+
+.map-overlay h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* 🔍 Enhanced Search Bar Styles */
+.search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Input Boxes — smaller & glowing border */
+.search-form input[type="text"],
+.search-form input[type="number"] {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  width: 160px; /* smaller width */
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+  border-image: linear-gradient(45deg, #00e6ff, #ff66b2) 1;
+}
+
+.search-form input::placeholder {
+  color: #e1e9f0;
+  font-style: italic;
+}
+
+.search-form input:focus {
+  border: 2px solid #00e6ff;
+  box-shadow: 0 0 12px rgba(0, 230, 255, 0.6);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Buttons */
+.search-btn,
+.reset-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+/* Search Button */
+.search-btn {
+  background: linear-gradient(135deg, #00b4d8, #0096c7);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 180, 216, 0.4);
+}
+.search-btn:hover {
+  background: linear-gradient(135deg, #0096c7, #0077b6);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 180, 216, 0.5);
+}
+
+/* Reset Button */
+.reset-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Info / Error messages */
+.info, .error {
+  font-size: 0.9rem;
+  margin-top: 10px;
+  display: inline-block;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.info {
+  background-color: rgba(255,255,255,0.15);
+  color: #00e6ff;
+}
+.error {
+  background-color: rgba(255,0,0,0.1);
+  color: #ff6b6b;
+}
+
+/* 🔵 Popup Styles */
+.popup {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.popup strong {
+  color: #00b4d8;
+}
+
+/* 🌈 Footer Legend */
+.map-footer {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 8px 14px;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.legend span {
+  margin: 0 4px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive Layout */
+@media (max-width: 768px) {
+  .map-overlay {
+    width: 90%;
+    padding: 14px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form input,
+  .search-btn,
+  .reset-btn {
+    width: 100%;
+  }
+
+  .map-footer {
+    font-size: 0.8rem;
+    width: 90%;
+  }
+}
