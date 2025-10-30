@@ -1,16 +1,30 @@
-# React + Vite
+🌍 Earthquake Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that displays real-time earthquake data on an interactive world map using the USGS Earthquake API.
+Built with React.js, Leaflet, and Tailwind CSS, this project visualizes recent seismic activity with detailed location, magnitude, and time information.
 
-Currently, two official plugins are available:
+🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 https://earthquakeproject-bj1n-b707rycw--5173--cf284e50.local-credentialless.webcontainer.io/
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🧩 Features
+✅ Fetches real-time earthquake data from the USGS API
 
-## Expanding the ESLint configuration
+✅ Displays earthquakes on an interactive world map using React Leaflet
+✅ Shows details like location, magnitude, depth, and time
+✅ Allows users to select different time ranges (past day, week, month)
+✅ Fully responsive design with Tailwind CSS
+✅ Error handling and loading states included
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🧠 How It Works
+
+Fetches GeoJSON data from the USGS API for a selected period (past day/week/month).
+
+Parses earthquake data including coordinates, magnitude, and time.
+
+Plots markers on a Leaflet map.
+
+Displays earthquake details in popups when markers are clicked.
+
+Email:ammeghana17@gmailc.om
